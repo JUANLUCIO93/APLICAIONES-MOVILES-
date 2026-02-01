@@ -1,38 +1,55 @@
-import {
-  SafeAreaView,
-  View,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  StyleSheet
-} from 'react-native';
+
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useState } from 'react';
 
 export default function Register() {
+  const [nombre, setNombre] = useState('');
+  const [correo, setCorreo] = useState('');
+  const [password, setPassword] = useState('');
+
+  const handleRegister = () => {
+    if (!nombre || !correo || !password) {
+      Alert.alert('Error', 'Completa todos los campos');
+      return;
+    }
+
+    Alert.alert(
+      'Registro exitoso',
+      `Nombre: ${nombre}\nCorreo: ${correo}`
+    );
+  };
+
   return (
-    <SafeAreaView style={styles.safe}>
-      <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
+      <View style={styles.card}>
         <Text style={styles.title}>Registro de Usuario</Text>
 
         <TextInput
           placeholder="Nombre"
-          placeholderTextColor="#450ace"
           style={styles.input}
+          value={nombre}
+          onChangeText={setNombre}
         />
 
         <TextInput
           placeholder="Correo"
-          placeholderTextColor="#73b4ce"
           style={styles.input}
+          autoCapitalize="none"
+          keyboardType="email-address"
+          value={correo}
+          onChangeText={setCorreo}
         />
 
         <TextInput
           placeholder="Contraseña"
-          placeholderTextColor="#b60c0c"
           style={styles.input}
           secureTextEntry
+          value={password}
+          onChangeText={setPassword}
         />
 
-        <TouchableOpacity style={styles.button}>
+        <TouchableOpacity style={styles.button} onPress={handleRegister}>
           <Text style={styles.buttonText}>REGISTRARSE</Text>
         </TouchableOpacity>
       </View>
@@ -40,43 +57,41 @@ export default function Register() {
   );
 }
 
-
 const styles = StyleSheet.create({
-  safe: {
-    flex: 1,
-    backgroundColor: '#fff',
-  },
   container: {
     flex: 1,
-    justifyContent: 'center', // 👈 centra vertical
+    justifyContent: 'center',
+    backgroundColor: '#f2f2f2',
+  },
+  card: {
+    margin: 20,
     padding: 20,
+    backgroundColor: '#fff',
+    borderRadius: 10,
+    elevation: 5,
   },
   title: {
-    fontSize: 24,
+    fontSize: 22,
     fontWeight: 'bold',
-    marginBottom: 20,
     textAlign: 'center',
-    color: '#1d0783',
+    marginBottom: 20,
   },
   input: {
     borderWidth: 1,
-    borderColor: '#3b82f6',
+    borderColor: '#ccc',
     borderRadius: 8,
     padding: 12,
-    marginBottom: 12,
-    fontSize: 16,
-    color: '#000',
+    marginBottom: 15,
   },
   button: {
     backgroundColor: '#2563eb',
     padding: 15,
     borderRadius: 8,
-    marginTop: 10,
   },
   buttonText: {
     color: '#fff',
-    fontSize: 16,
     fontWeight: 'bold',
     textAlign: 'center',
+    fontSize: 16,
   },
 });
